@@ -184,7 +184,16 @@ function initializePortfolio() {
         if (!entry.isIntersecting) return;
         const element = entry.target;
         element.classList.add("visible");
-        enter(element, Number(element.dataset.stagger || 0), element.matches(".commit") ? 12 : 24);
+        if (element.matches(".sectionHead")) {
+          // The heading unfolds like a file opening; its metadata stays anchored.
+          animate(element.querySelector(".section-title"), [
+            { clipPath: "inset(0 0 100% 0)", translate: "0 28px" },
+            { clipPath: "inset(0 0 -8% 0)", translate: "0 0" },
+          ], { duration: 800 });
+        } else if (element.matches(".rbx-card, .heroProject, .cartaliax-card, .profile-file, .case-file, .interactiveTerm, .contactForm")) {
+          // Scroll supplies the depth; the entrance only brings the window into focus.
+          animate(element, [{ opacity: .55 }, { opacity: 1 }], { duration: 600 });
+        } else enter(element, Number(element.dataset.stagger || 0), element.matches(".commit") ? 12 : 24);
         const rule = element.querySelector(".section-meta");
         animate(rule, [{ opacity: .2, transform: "scaleX(.94)", transformOrigin: "left" }, { opacity: 1, transform: "none" }], { duration: 850 });
         observer.unobserve(element);

@@ -39,7 +39,9 @@ async function check(name, fn) {
    const currentSourceDocument = new DOMParser().parseFromString(currentSource, 'text/html');
    const normalize = text => text.replace(/\s+/g, ' ').trim();
    const missingIDs = [...old.querySelectorAll('[id]')].map(e => e.id).filter(id => !document.getElementById(id) && !['boot', 'bootlines'].includes(id));
-   const missingLinks = [...old.querySelectorAll('a[href]')].map(e => e.getAttribute('href')).filter(href => ![...document.querySelectorAll('a[href]')].some(e => e.getAttribute('href') === href));
+   // Compare source destinations: the existing IDE upgrades #codePanel links
+   // to their specific tabs at runtime, so the live DOM is not a source baseline.
+   const missingLinks = [...old.querySelectorAll('a[href]')].map(e => e.getAttribute('href')).filter(href => ![...currentSourceDocument.querySelectorAll('a[href]')].some(e => e.getAttribute('href') === href));
    const missingProse = [...old.querySelectorAll('main p')].map(e => normalize(e.textContent)).filter(text => text && ![...currentSourceDocument.querySelectorAll('main p')].some(e => normalize(e.textContent) === text));
    const headings = [...document.querySelectorAll('#projects h3')].map(e => e.textContent);
    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);

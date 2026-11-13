@@ -1,0 +1,77 @@
+/* Motion is an additive layer: the resting layout and all content stay intact. */
+.scroll-motion main { overflow-x: clip; }
+.motion-window { transform-origin: 50% 15%; }
+.motion-perspective { perspective: 1600px; }
+.motion-image-viewport { overflow: clip; }
+
+/* The line is drawn over the existing Git rail, following the reading position. */
+.gitlog { position: relative; }
+.motion-git-trace {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 1px;
+  background: #76d7ed;
+  transform-origin: center top;
+  pointer-events: none;
+}
+.motion-git-trace::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c7f4ff;
+}
+.motion-circuit-trace {
+  fill: none;
+  stroke: #a6f0db;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+}
+
+/* A brief reflection crosses a product window as it is opened by scrolling. */
+.motion-window { position: relative; }
+.motion-window-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 20%, #b6dcff0d 46%, #d5edff1c 50%, transparent 67%);
+  pointer-events: none;
+}
+
+/* Existing controls retain their destinations and receive small tactile cues. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-builds a > svg:last-child,
+  .story-actions a > svg,
+  .study-link > svg,
+  .section-end a,
+  .contact-paths a {
+    transition: translate 220ms var(--ease-out), color 220ms;
+  }
+  .hero-builds a:hover > svg:last-child,
+  .story-actions a:hover > svg,
+  .study-link:hover > svg { translate: 3px -3px; }
+  .section-end a:hover { translate: 4px 0; }
+  .contact-paths a:hover { translate: 0 -3px; }
+  .about-note-body, .faq-list details > p, .project-details > dl {
+    animation: motion-note-open 280ms var(--ease-out) both;
+  }
+  @keyframes motion-note-open {
+    from { opacity: .35; translate: 0 -6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+/* Decorative additions disappear when the enhancement is inactive. */
+html:not(.scroll-motion) .motion-git-trace,
+html:not(.scroll-motion) .motion-circuit-trace,
+html:not(.scroll-motion) .motion-window-sheen { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-perspective { perspective: none; }
+  .motion-git-trace, .motion-circuit-trace, .motion-window-sheen { display: none; }
+}
