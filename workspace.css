@@ -135,6 +135,8 @@ html { scroll-padding-bottom: 60px; }
 .terminal-theme .skill-card p, .terminal-theme .skill-card small, .terminal-theme .clientFoot p, .terminal-theme .smallProject p, .terminal-theme .product-extension p, .terminal-theme .section-end p, .terminal-theme .section-lead, .terminal-theme .process p { color: #a9bbd2; }
 .terminal-theme .skill-card a, .terminal-theme .section-end a, .terminal-theme .process b, .terminal-theme .smallProject b { color: #8cc4ff; }
 .terminal-theme .skill-card::before { content: "{ }"; position: absolute; top: 21px; right: 23px; color: #47739736; font: 500 33px var(--mono); pointer-events: none; }
+#odoo .service-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-bottom: 0; }
+#odoo .skill-card h3 { margin-top: 0; padding-right: 40px; }
 .terminal-theme .badge, .terminal-theme .smallProject > span { color: #94afcf; }
 .terminal-theme .badge.live { color: #86efac; }
 .terminal-theme .num { color: #293e58; }
